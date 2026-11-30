@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Loader from "./components/Loader";
 import faviconImage from "./images/as.jpg";
@@ -45,9 +45,25 @@ function Home() {
   );
 }
 
-export default function App() {
-  const [isLoading, setIsLoading] = useState(false);
+function AppContent() {
+  const [isLoading, setIsLoading] = useState(true);
+  const location = useLocation();
 
+  // Initial page loading and route changes
+  useEffect(() => {
+    setIsLoading(true);
+
+    // Allow React to render the new page before hiding loader
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setIsLoading(false);
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname]);
+
+  // Favicon
   useEffect(() => {
     let favicon = document.querySelector("link[rel='icon']");
 
@@ -60,10 +76,8 @@ export default function App() {
     favicon.href = faviconImage;
   }, []);
 
-  // Show loader whenever a button is clicked
+  // Show loader when buttons are clicked
   useEffect(() => {
-    let loadingTimer;
-
     const handleButtonClick = (event) => {
       const clickedButton = event.target.closest(
         "button, input[type='submit'], input[type='button']"
@@ -71,53 +85,55 @@ export default function App() {
 
       if (!clickedButton || clickedButton.disabled) return;
 
+      // Only show for buttons that navigate or submit actions.
       setIsLoading(true);
 
-      clearTimeout(loadingTimer);
-
-      loadingTimer = setTimeout(() => {
-        setIsLoading(false);
-      }, 800);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsLoading(false);
+        });
+      });
     };
 
     document.addEventListener("click", handleButtonClick);
 
     return () => {
       document.removeEventListener("click", handleButtonClick);
-      clearTimeout(loadingTimer);
     };
   }, []);
 
   return (
+    <>
+      {isLoading && <Loader />}
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+
+        <Route element={<MainLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/communities" element={<Communities />} />
+          <Route path="/messages" element={<Messages />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/profile" element={<Profile />} />
+        </Route>
+
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </>
+  );
+}
+
+export default function App() {
+  return (
     <ProfileProvider>
       <BrowserRouter>
-
-        {isLoading && <Loader />}
-
-        <Routes>
-          {/* Homepage */}
-          <Route path="/" element={<Home />} />
-
-          {/* Authentication */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/onboarding" element={<Onboarding />} />
-
-          {/* Dashboard pages */}
-          <Route element={<MainLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/discover" element={<Discover />} />
-            <Route path="/communities" element={<Communities />} />
-            <Route path="/messages" element={<Messages />} />
-            <Route path="/notifications" element={<Notifications />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/profile" element={<Profile />} />
-          </Route>
-
-          {/* About page */}
-          <Route path="/about" element={<About />} />
-        </Routes>
-
+        <AppContent />
       </BrowserRouter>
     </ProfileProvider>
   );

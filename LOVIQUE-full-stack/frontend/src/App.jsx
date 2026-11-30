@@ -1,7 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useEffect } from "react";
-
+import { useEffect, useState } from "react";
+import Loader from "./components/Loader";
 import faviconImage from "./images/as.jpg";
 import { ProfileProvider } from "./ProfileContext";
 
@@ -46,6 +46,8 @@ function Home() {
 }
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(false);
+
   useEffect(() => {
     let favicon = document.querySelector("link[rel='icon']");
 
@@ -58,11 +60,41 @@ export default function App() {
     favicon.href = faviconImage;
   }, []);
 
+  // Show loader whenever a button is clicked
+  useEffect(() => {
+    let loadingTimer;
+
+    const handleButtonClick = (event) => {
+      const clickedButton = event.target.closest(
+        "button, input[type='submit'], input[type='button']"
+      );
+
+      if (!clickedButton || clickedButton.disabled) return;
+
+      setIsLoading(true);
+
+      clearTimeout(loadingTimer);
+
+      loadingTimer = setTimeout(() => {
+        setIsLoading(false);
+      }, 800);
+    };
+
+    document.addEventListener("click", handleButtonClick);
+
+    return () => {
+      document.removeEventListener("click", handleButtonClick);
+      clearTimeout(loadingTimer);
+    };
+  }, []);
+
   return (
     <ProfileProvider>
       <BrowserRouter>
-        <Routes>
 
+        {isLoading && <Loader />}
+
+        <Routes>
           {/* Homepage */}
           <Route path="/" element={<Home />} />
 
@@ -71,7 +103,7 @@ export default function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/onboarding" element={<Onboarding />} />
 
-          {/* Dashboard pages with shared navbar */}
+          {/* Dashboard pages */}
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/discover" element={<Discover />} />
@@ -84,8 +116,8 @@ export default function App() {
 
           {/* About page */}
           <Route path="/about" element={<About />} />
-
         </Routes>
+
       </BrowserRouter>
     </ProfileProvider>
   );

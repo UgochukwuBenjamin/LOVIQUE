@@ -1,0 +1,328 @@
+
+/* FULL PAGE LOVE LOADER */
+
+.lovique-loader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, #260711 0%, #100509 45%, #050505 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  font-family: "DM Sans", sans-serif;
+  animation: loaderAppear 0.35s ease;
+}
+
+/* BACKGROUND GLOWS */
+
+.loader-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.glow-one {
+  background: #ff1744;
+  top: 10%;
+  left: 15%;
+  animation: glowFloat 5s ease-in-out infinite alternate;
+}
+
+.glow-two {
+  background: #a00035;
+  bottom: 5%;
+  right: 10%;
+  animation: glowFloat 6s ease-in-out infinite alternate-reverse;
+}
+
+/* MAIN CONTENT */
+
+.love-loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* HEART ANIMATION AREA */
+
+.love-animation {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MAIN HEART */
+
+.main-love-heart {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff345e 0%, #a80032 65%, #590018 100%);
+  box-shadow:
+    0 0 25px rgba(255, 23, 68, 0.7),
+    0 0 65px rgba(255, 23, 68, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  animation: heartBeat 1.25s ease-in-out infinite;
+}
+
+.main-love-heart span {
+  font-size: 57px;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+  animation: heartShine 2s ease-in-out infinite;
+}
+
+/* ROTATING ORBITS */
+
+.love-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 75, 110, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 145px;
+  height: 145px;
+  animation: orbitRotate 5s linear infinite;
+}
+
+.orbit-two {
+  width: 185px;
+  height: 185px;
+  border-color: rgba(255, 75, 110, 0.22);
+  animation: orbitRotate 8s linear infinite reverse;
+}
+
+.orbit-three {
+  width: 220px;
+  height: 220px;
+  border-style: dashed;
+  border-color: rgba(255, 75, 110, 0.17);
+  animation: orbitRotate 14s linear infinite;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+  position: absolute;
+  color: #ff5478;
+  text-shadow: 0 0 12px #ff1744;
+  animation: floatingHearts 2.5s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 15px;
+  left: 45px;
+  font-size: 19px;
+}
+
+.heart-two {
+  top: 50px;
+  right: 20px;
+  font-size: 13px;
+  animation-delay: 0.5s;
+}
+
+.heart-three {
+  bottom: 30px;
+  left: 25px;
+  font-size: 15px;
+  animation-delay: 1s;
+}
+
+.heart-four {
+  bottom: 15px;
+  right: 50px;
+  font-size: 20px;
+  animation-delay: 1.5s;
+}
+
+/* LOGO */
+
+.love-loader-logo {
+  margin: 15px 0 0;
+  color: #fff;
+  font-size: 37px;
+  font-weight: 800;
+  letter-spacing: 7px;
+  text-shadow: 0 0 25px rgba(255, 23, 68, 0.25);
+}
+
+.love-loader-logo span {
+  color: #ff1744;
+}
+
+/* MESSAGE */
+
+.love-loader-message {
+  color: #c5aab1;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  margin-top: 13px;
+}
+
+/* LOADING BAR */
+
+.love-loading-line {
+  width: 210px;
+  height: 3px;
+  margin-top: 35px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.love-loading-progress {
+  width: 45%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #8d002c, #ff1744, #ff8ba5);
+  box-shadow: 0 0 15px #ff1744;
+  animation: loadingSlide 1.5s ease-in-out infinite;
+}
+
+.love-loader-caption {
+  margin-top: 15px;
+  color: #76545e;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* BOTTOM TEXT */
+
+.loader-bottom-text {
+  position: absolute;
+  bottom: 30px;
+  color: #79545f;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.loader-bottom-text span {
+  color: #ff1744;
+}
+
+/* ANIMATIONS */
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.12);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes heartShine {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatingHearts {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-13px) scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes loadingSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+@keyframes glowFloat {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(45px, -30px);
+  }
+}
+
+@keyframes loaderAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .love-animation {
+    transform: scale(0.85);
+  }
+
+  .love-loader-logo {
+    font-size: 30px;
+    letter-spacing: 5px;
+  }
+
+  .love-loader-message {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .lovique-loader *,
+  .lovique-loader *::before,
+  .lovique-loader *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

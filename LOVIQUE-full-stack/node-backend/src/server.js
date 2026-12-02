@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "./config/database.js";
 
+import postRoutes from "./routes/post.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
 import settingsRoutes from "./routes/settings.routes.js";
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/profiles", profileRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/posts", postRoutes);
 
 // Welcome Route
 app.get("/", (req, res) => {
